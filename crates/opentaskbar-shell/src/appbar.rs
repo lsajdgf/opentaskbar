@@ -44,7 +44,7 @@ pub const ABE_BOTTOM: u32 = 3;
 pub const SUPPORTED_STATE_MASK: u32 = 0x03;
 
 const WM_NULL: u32 = 0;
-const EXPLORER_PROBE_TIMEOUT_MS: u32 = 250;
+const EXPLORER_PROBE_TIMEOUT_MS: u32 = 2000;
 /// Bounded timeout when asking the live-tray spy thread to drop behind Explorer.
 const SPY_YIELD_TIMEOUT_MS: u32 = 200;
 /// Private window message handled by the live-tray spy window on its owning

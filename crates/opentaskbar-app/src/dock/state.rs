@@ -909,6 +909,15 @@ pub(crate) fn compute_scroll_metrics_with_edge_pad(
     // instead puts the slack between the apps and the widgets group.
     let (strip_shift, widgets_shift) = if max_scroll > 0.5 {
         (0.0, 0.0)
+    } else if alignment == DockContentAlignment::Split {
+        // Center the Start+apps island horizontally while pinning the status
+        // widgets island flush to the right edge (sliding apps left only if
+        // needed to avoid overlapping the status pill).
+        let slack = (vp_w - content_w).max(0.0);
+        let center_shift = ((vp_w - (shell_w + apps_w)) * 0.5 - edge_pad).max(0.0);
+        let strip_shift = center_shift.min(slack).round();
+        let widgets_shift = (slack - strip_shift).max(0.0).round();
+        (strip_shift, widgets_shift)
     } else {
         content_alignment_offset(vp_w, content_w, alignment)
     };

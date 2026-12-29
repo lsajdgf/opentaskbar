@@ -277,6 +277,17 @@ pub fn native_bottom_taskbar_height_px() -> i32 {
     if ok == 0 || data.uEdge != ABE_BOTTOM {
         return 0;
     }
+    // Ignore auto-hidden taskbars tucked off the bottom edge of their monitor.
+    // SAFETY: `MONITORINFO` is zero-initialized with `cbSize` set.
+    let mut mi: MONITORINFO = unsafe { std::mem::zeroed() };
+    mi.cbSize = size_of::<MONITORINFO>() as u32;
+    let monitor = unsafe { MonitorFromRect(&data.rc, MONITOR_DEFAULTTONEAREST) };
+    if !monitor.is_null()
+        && unsafe { GetMonitorInfoW(monitor, &mut mi) } != 0
+        && data.rc.top >= mi.rcMonitor.bottom - 4
+    {
+        return 0;
+    }
     (data.rc.bottom - data.rc.top).max(0)
 }
 

@@ -515,11 +515,28 @@ pub fn split_island_spans(
     let Some((pad, gap)) = separation else {
         return ((left, right), None);
     };
+    split_island_spans_aligned(
+        (left, right),
+        (apps_start, apps_end, apps_end + 2.0 * pad + gap, tray_end),
+        separation,
+    )
+}
+
+/// Computes tight painted spans for the apps island and the trailing status
+/// island when `Split` alignment shifts the status island independently to the
+/// right edge — preventing the status pill background from stretching across
+/// the empty space between them.
+pub fn split_island_spans_aligned(
+    (left, right): (f32, f32),
+    (apps_start, apps_end, tray_start, tray_end): (f32, f32, f32, f32),
+    separation: Option<(f32, f32)>,
+) -> ((f32, f32), Option<(f32, f32)>) {
+    let Some((pad, gap)) = separation else {
+        return ((left, right), None);
+    };
     let apps = ((apps_start - pad).max(left), (apps_end + pad).min(right));
-    let tray = (
-        (apps_end + pad + gap).max(left),
-        (tray_end + pad).min(right),
-    );
+    let tray_left = tray_start.max(apps_end + 2.0 * pad + gap) - pad;
+    let tray = (tray_left.max(left), (tray_end + pad).min(right));
     match (apps.0 < apps.1, tray.0 < tray.1) {
         (true, true) => (apps, Some(tray)),
         (true, false) => (apps, None),

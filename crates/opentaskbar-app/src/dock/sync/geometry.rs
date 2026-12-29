@@ -852,9 +852,14 @@ impl DockState {
             sm.apps_start_x + apps_w
         };
         let (main_start, main_end) = axis.main_span(pill);
-        layout::split_island_spans(
+        let tray_start = if separation.is_some() {
+            self.widget_start_x(sm, apps_w)
+        } else {
+            apps_end
+        };
+        layout::split_island_spans_aligned(
             (main_start, main_end),
-            (sm.shell_start_x, apps_end, sm.right_anchor_x),
+            (sm.shell_start_x, apps_end, tray_start, sm.right_anchor_x),
             separation,
         )
     }

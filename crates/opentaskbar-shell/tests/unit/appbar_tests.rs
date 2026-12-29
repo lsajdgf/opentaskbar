@@ -72,7 +72,7 @@ fn state_verification_compares_supported_bits_and_probe_is_250ms() {
     assert!(state_matches(0, 0));
     assert!(state_matches(3, 0x83));
     assert!(!state_matches(0, 2));
-    assert_eq!(EXPLORER_PROBE_TIMEOUT_MS, 250);
+    assert_eq!(EXPLORER_PROBE_TIMEOUT_MS, 2000);
 }
 
 #[test]
