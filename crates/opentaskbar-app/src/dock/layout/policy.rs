@@ -32,6 +32,19 @@ pub(crate) const KEYBOARD_FOCUS_STROKE_DIPS: f32 = 2.0;
 /// `"tray"` shell token, which `apply_pinned_groups` strips and re-appends.
 pub(crate) const TRAY_GROUP_TOKEN: &str = "tray-group";
 
+/// True when the shell should release the bottom work-area reservation so
+/// maximized windows extend all the way to the screen edge behind the dock.
+/// Supports `ReserveWorkArea: false` in `settings.json` while keeping the
+/// dock islands visible on top (`auto_hide == Disabled`).
+pub(crate) fn releases_work_area(settings: &DockSettings) -> bool {
+    settings.auto_hide != AutoHideMode::Disabled
+        || settings
+            .extra
+            .get("ReserveWorkArea")
+            .and_then(serde_json::Value::as_bool)
+            == Some(false)
+}
+
 /// Whether the saved order leaves the background-apps group behind every
 /// visible widget, in its classic trailing place. Mirrors `resolve_content_order`:
 /// an unlisted group goes last, and unlisted widgets join before the group.

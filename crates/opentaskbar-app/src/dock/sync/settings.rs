@@ -785,7 +785,7 @@ impl DockState {
         }
         let desired_total_px = self.effective.reserved_strip_px(&self.settings, self.dpi);
         self.sync_monitor_appbar(desired_total_px);
-        let auto_hide = self.settings.auto_hide != AutoHideMode::Disabled;
+        let auto_hide = layout::releases_work_area(&self.settings);
         if !self.is_secondary {
             // With replacement off, Windows still owns the native taskbar, so the
             // dock has to reserve its own strip or maximized windows overlap it.
@@ -818,7 +818,7 @@ impl DockState {
             return;
         }
         let keep = !crate::taskbar_consent::replacement_enabled()
-            && self.settings.auto_hide == AutoHideMode::Disabled;
+            && !layout::releases_work_area(&self.settings);
         if !keep {
             if self.appbar_registered && self.appbar_reason == STANDALONE_APPBAR_REASON {
                 opentaskbar_shell::appbar::unregister(self.hwnd, self.appbar_reason);

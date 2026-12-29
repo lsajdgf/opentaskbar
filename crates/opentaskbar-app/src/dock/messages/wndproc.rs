@@ -1854,7 +1854,7 @@ impl DockState {
             return;
         }
         self.taskbar_start_retries -= 1;
-        let auto_hide = self.settings.auto_hide != AutoHideMode::Disabled;
+        let auto_hide = layout::releases_work_area(&self.settings);
         let height = if self.monitor.is_primary {
             self.effective.reserved_strip_px(&self.settings, self.dpi)
         } else {

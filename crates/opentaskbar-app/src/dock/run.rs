@@ -3326,7 +3326,12 @@ pub fn run(
                         // hide) and only the moment it starts moves, never the fail-closed
                         // contract. Running it here would make the second monitor's window
                         // creation and first paint wait on the watchdog and AppBar RPCs.
-                        main_replacement = Some((hwnd_val, auto_hide, replacement_appbar_px, ptr));
+                        main_replacement = Some((
+                            hwnd_val,
+                            layout::releases_work_area(&settings),
+                            replacement_appbar_px,
+                            ptr,
+                        ));
                     }
                 }
                 Err(err) => {
